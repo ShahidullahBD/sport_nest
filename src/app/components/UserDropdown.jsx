@@ -11,18 +11,18 @@ const UserDropdown = () => {
                 </Button>
                 <Dropdown.Popover className={'rounded-none'}>
                     <Dropdown.Menu>
-                        <Dropdown.Item className='hover:bg-[#335fff] hover:text-white rounded-none'
+                        <Dropdown.Item className='rounded-none'
                             id="new-file">
-                            <Link href={'/my-profile'}>
+                            <Link href={'/user-profile'}>
                                 <Label className=''>My Profile</Label>
                             </Link>
                         </Dropdown.Item>
-                        <Dropdown.Item>
+                        <Dropdown.Item className='rounded-none'>
                             <Link href={'/my-bookings'}>
                                 <Label>My Bookings</Label>
                             </Link>
                         </Dropdown.Item>
-                        <Dropdown.Item>
+                        <Dropdown.Item className='rounded-none'>
                             <Link href={'/edit-profile'}>
                                 <Label>Edit Profile</Label>
                             </Link>

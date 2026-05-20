@@ -11,23 +11,23 @@ const OwnerDropdown = () => {
                 </Button>
                 <Dropdown.Popover className={'rounded-none'}>
                     <Dropdown.Menu>
-                        <Dropdown.Item className='hover:bg-[#335fff] hover:text-white rounded-none'
+                        <Dropdown.Item className='rounded-none'
                             id="new-file">
                             <Link href={'/profile'}>
                                 <Label className=''>Profile</Label>
                             </Link>
                         </Dropdown.Item>
-                        <Dropdown.Item>
+                        <Dropdown.Item className='rounded-none'>
                             <Link href={'/my-facility'}>
                                 <Label>Add Facility</Label>
                             </Link>
                         </Dropdown.Item>
-                        <Dropdown.Item>
+                        <Dropdown.Item className='rounded-none'>
                             <Link href={'/manage-my-facilities'}>
                                 <Label>Manage My Facilities</Label>
                             </Link>
                         </Dropdown.Item>
-                        <Dropdown.Item>
+                        <Dropdown.Item className='rounded-none'>
                             <Link href={'/manage-profile'}>
                                 <Label>Manage Profile</Label>
                             </Link>

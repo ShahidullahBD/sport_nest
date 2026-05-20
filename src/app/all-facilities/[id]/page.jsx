@@ -1,5 +1,7 @@
+import { BookingPage } from '@/app/components/BookingPage';
 import { facilityDetails } from '@/lib/data';
 import Image from 'next/image';
+import Link from 'next/link';
 import React from 'react';
 
 const FacilityDetails = async ({ params }) => {
@@ -9,8 +11,8 @@ const FacilityDetails = async ({ params }) => {
     const facility = await facilityDetails(id);
     // console.log(facility, 'facility');
 
-    const {_id, name, facility_type, image_url, location, price_per_hour, capacity, available_slots, description, owner_email, booking_count } = facility;
-
+    const { name, facility_type, image_url, location, price_per_hour, capacity, available_slots, description, owner_email, booking_count } = facility;
+   
     return (
         <div className="card min-w-4xl mx-auto shadow-sm bg-blue-100 my-5">
             <figure>
@@ -29,13 +31,23 @@ const FacilityDetails = async ({ params }) => {
                 <p>{location}</p>
                 <p>{facility_type}</p>
                 <p className='text-lg font-bold underline'>Capacity: {capacity}</p>
-                <p><span className='font-bold'>Available slots:</span> {available_slots}</p>
-                <p><span className='font-bold'>Booking count:</span> {booking_count}</p>
+                <div className='my-5'>
+                    <p className='font-bold underline text-lg'>Available slots:</p>
+                    <div>
+                        <p>{available_slots[0]}</p>
+                        <p>{available_slots[1]}</p>
+                        <p>{available_slots[2]}</p>
+                    </div>
+                </div>
+                <p><span className='font-bold'>Booking count:</span> <span className='underline'>{booking_count}</span></p>
                 <p><span className='font-bold'>Owner:</span> {owner_email}</p>
                 <p className='text-2xl font-bold '>Cost per hour: tk. <span className='text-[#335fff]'>{price_per_hour}</span></p>
 
-                <div className="card-actions justify-end">
-                    <button className="btn btn-primary">Book Now</button>
+                <div className="card-actions justify-between mt-5 flex items-center">
+                    <Link href={'/all-facilities'}>
+                        <button className="btn btn-primary px-8">Back</button>
+                    </Link>
+                    <BookingPage facility={facility}/>
                 </div>
             </div>
         </div>
