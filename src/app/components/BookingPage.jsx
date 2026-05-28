@@ -1,16 +1,18 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import {
     Button, Input, Label, Modal,
-    Surface, TextField, Select,
-    ListBox, Form
-} from "@heroui/react";
-import Link from "next/link";
-import { redirect } from "next/navigation";
+    Surface, TextField } from "@heroui/react";
+
 
 export function BookingPage({ facility }) {
 
-    const { _id, name, facility_type, image_url, location, price_per_hour, capacity, available_slots, description, owner_email, booking_count } = facility;
+    const { data } = authClient.useSession();
+    const user = data?.user;
+    // console.log(user);
+
+    const { _id, name } = facility;
 
     const handleBooking = async (e) => {
         e.preventDefault();
@@ -18,20 +20,31 @@ export function BookingPage({ facility }) {
         const booking = Object.fromEntries(formData.entries());
         // console.log(booking, 'booking');
 
+        const bookingsData = {
+            userId: user?.id,
+            f_Id: _id,
+            f_Name: booking.name,
+            f_Date: booking.date,
+            f_Time: booking.time,
+            f_Price: booking.price,
+            userEmail: booking.email,
+            status: 'pending'
+        }
 
-        const res = await fetch('http://localhost:5000/my-bookings',{
+
+        const res = await fetch('http://localhost:5000/my-bookings', {
             method: 'POST',
             headers: {
                 'Content-type': 'application/json'
             },
-            body: JSON.stringify(booking),
+            body: JSON.stringify(bookingsData),
         })
 
-        const bookingData =await res.json();
+        const bookingData = await res.json();
 
         console.log(bookingData, 'Booking Data');
 
-        redirect('/my-bookings');
+        // redirect('/my-bookings');
     }
 
 
@@ -71,10 +84,15 @@ export function BookingPage({ facility }) {
                                         <Label>Total Price</Label>
                                         <Input />
                                     </TextField>
+                                    <TextField defaultValue={user.email}
+                                    className="w-full" name="email" type="email">
+                                        <Label>Your Email</Label>
+                                        <Input />
+                                    </TextField>
                                 </Surface>
                             </Modal.Body>
-                            <Modal.Footer>                                
-                                    <Button type="submit">Book Now</Button>                                
+                            <Modal.Footer>
+                                <Button type="submit">Book Now</Button>
                             </Modal.Footer>
                         </form>
                     </Modal.Dialog>

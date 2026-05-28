@@ -28,6 +28,7 @@ const LoginPage = () => {
             toast.success('Login Successfully done!')
             redirect('/all-facilities')
         }
+ 
         if (error) {
             toast.error('Login Unsuccessfull!')
             redirect('/')

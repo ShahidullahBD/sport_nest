@@ -4,14 +4,22 @@ export const allFacility = async ()=>{
     return facilities;
 }
 
-export const facilityDetails = async (id)=>{    
-    const res = await fetch(`http://localhost:5000/all-facilities/${id}`);
+export const facilityDetails = async (id, token)=>{    
+    const res = await fetch(`http://localhost:5000/all-facilities/${id}`, {
+        headers: {
+            authorization: `Bearer ${token}` || ''
+        }
+    });
     const facility = await res.json();
-    return facility;
+    return facility || {};
 }
 
 export const myBookingsData = async ()=>{
-    const res = await fetch('http://localhost:5000/my-bookings');
+    const res = await fetch('http://localhost:5000/my-bookings', {
+         headers: {
+            authorization: 'logged in'
+        }
+    });
     const bookingsData = res.json();
     return bookingsData;
 }

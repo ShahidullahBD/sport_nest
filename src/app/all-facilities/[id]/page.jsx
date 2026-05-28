@@ -1,5 +1,7 @@
 import { BookingPage } from '@/app/components/BookingPage';
+import { auth } from '@/lib/auth';
 import { facilityDetails } from '@/lib/data';
+import { headers } from 'next/headers';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
@@ -8,11 +10,16 @@ const FacilityDetails = async ({ params }) => {
     const { id } = await params;
     // console.log(id);
 
-    const facility = await facilityDetails(id);
+    const {token} = await auth.api.getToken({
+        headers: await headers()
+    })
+    console.log('token', token);
+
+    const facility = await facilityDetails(id, token);
     // console.log(facility, 'facility');
 
     const { name, facility_type, image_url, location, price_per_hour, capacity, available_slots, description, owner_email, booking_count } = facility;
-   
+
     return (
         <div className="card min-w-4xl mx-auto shadow-sm bg-blue-100 my-5">
             <figure>
@@ -47,7 +54,7 @@ const FacilityDetails = async ({ params }) => {
                     <Link href={'/all-facilities'}>
                         <button className="btn btn-primary px-8">Back</button>
                     </Link>
-                    <BookingPage facility={facility}/>
+                    <BookingPage facility={facility} />
                 </div>
             </div>
         </div>

@@ -18,12 +18,12 @@ const OwnerDropdown = () => {
                             </Link>
                         </Dropdown.Item>
                         <Dropdown.Item className='rounded-none'>
-                            <Link href={'/my-facility'}>
+                            <Link href={'/add-facility'}>
                                 <Label>Add Facility</Label>
                             </Link>
                         </Dropdown.Item>
                         <Dropdown.Item className='rounded-none'>
-                            <Link href={'/manage-my-facilities'}>
+                            <Link href={'/manage-facility'}>
                                 <Label>Manage My Facilities</Label>
                             </Link>
                         </Dropdown.Item>
