@@ -15,5 +15,5 @@ export async function proxy(request) {
 }
 
 export const config = {
-    matcher: ['/my-bookings', '/add-facility', '/manage-facility', '/all-facilities/:path'],
+    matcher: ['/my-bookings', '/manage-facility', '/user-profile', '/all-facilities/:path'],
 }

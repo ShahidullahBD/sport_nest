@@ -4,6 +4,7 @@ import { authClient } from "@/lib/auth-client";
 import {
     Button, Input, Label, Modal,
     Surface, TextField } from "@heroui/react";
+import { redirect } from "next/navigation";
 
 
 export function BookingPage({ facility }) {
@@ -42,9 +43,9 @@ export function BookingPage({ facility }) {
 
         const bookingData = await res.json();
 
-        console.log(bookingData, 'Booking Data');
+        // console.log(bookingData, 'Booking Data');
 
-        // redirect('/my-bookings');
+        redirect('/my-bookings');
     }
 
 
@@ -84,7 +85,7 @@ export function BookingPage({ facility }) {
                                         <Label>Total Price</Label>
                                         <Input />
                                     </TextField>
-                                    <TextField defaultValue={user.email}
+                                    <TextField defaultValue={user?.email}
                                     className="w-full" name="email" type="email">
                                         <Label>Your Email</Label>
                                         <Input />

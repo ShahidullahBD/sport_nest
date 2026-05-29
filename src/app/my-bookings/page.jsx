@@ -1,49 +1,24 @@
 'use client'
 
+
 import { authClient } from "@/lib/auth-client";
 import { Button, Table } from "@heroui/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const MyBookingsPage = () => {
-
-    const [token, setToken] = useState(null);
+const MyBookingsPage = () => {    
+    
+    
     const [myBooking, setMyBooking] = useState([]);
+    const { data: session } = authClient.useSession()
+    const user = session?.user;
+    console.log(user?.id, 'user');
 
-    // get token
+   
     useEffect(() => {
-
-        const getToken = async () => {
-
-            const session = await authClient.getSession();
-            console.log(session, 'session');
-
-            const accessToken = session?.data;
-
-            console.log(accessToken, 'accesToken');
-
-            setToken(accessToken);
-        };
-
-        getToken();
-
-    }, []);
-
-    // load bookings after token exists
-    useEffect(() => {
-
-        if (!token) return;
-
+        if(!user?.id) return;
         const loadBooking = async () => {
-
-            const res = await fetch(
-                'http://localhost:5000/my-bookings',
-                {
-                    method: 'GET',
-                    credentials: 'include',                   
-                }
-            );
-
+            const res = await fetch(`http://localhost:5000/my-bookings/${user?.id}`);
             const data = await res.json();
 
             // check array
@@ -53,27 +28,16 @@ const MyBookingsPage = () => {
                 setMyBooking([]);
             }
         };
-
         loadBooking();
-
-    }, [token]);
+    }, [user?.id]);
 
     const handleDelete = async (id) => {
 
-        const res = await fetch(
-            `http://localhost:5000/my-bookings/${id}`,
-            {
-                method: 'DELETE',
-                credentials: 'include'               
-            }
-        );
-
+        const res = await fetch( `http://localhost:5000/my-bookings/${id}` );
         const data = await res.json();
-
-        console.log(data);
+        // console.log(data);
 
         if (data.deletedCount > 0) {
-
             const remainingBookings = myBooking.filter(
                 booking => booking._id !== id
             );
@@ -81,7 +45,7 @@ const MyBookingsPage = () => {
             setMyBooking(remainingBookings);
         }
     };
-    console.log(myBooking, 'mybooking');
+    // console.log(myBooking, 'mybooking');
 
     return (
         <div className='w-[90%] mx-auto my-5 shadow rounded-2xl'>

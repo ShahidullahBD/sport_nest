@@ -17,9 +17,9 @@ export const facilityDetails = async (id, token)=>{
 export const myBookingsData = async ()=>{
     const res = await fetch('http://localhost:5000/my-bookings', {
          headers: {
-            authorization: 'logged in'
+            authorization: `Bearer ${token}` || ''
         }
     });
-    const bookingsData = res.json();
-    return bookingsData;
+    const bookingsData = await res.json();
+    return bookingsData || {};
 }

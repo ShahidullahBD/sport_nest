@@ -13,7 +13,7 @@ const FacilityDetails = async ({ params }) => {
     const {token} = await auth.api.getToken({
         headers: await headers()
     })
-    console.log('token', token);
+    // console.log('token', token);
 
     const facility = await facilityDetails(id, token);
     // console.log(facility, 'facility');
